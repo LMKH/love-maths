@@ -73,6 +73,10 @@ function runGame(gameType) {
     else if (gameType === "subtract") {
         // if it is subtract display the subtract questions
         displaySubtractQuestion(num1, num2);
+    }
+    // a further else if to check if gameType is equal to division
+    else if (gameType === "division") {
+        displayDivisionQuestion(num1, num2);
     } else {
         // else here because if  our game type is unknown, then we want it to alert the user
         // throw keyword. This throw statement will stop the game  from running and whatever we supply as
@@ -131,6 +135,10 @@ function calculateCorrectAnswer() {
     // below it will subtract
     else if (operator === "-") {
         return [operand1 - operand2, "subtract"];
+    }
+    // final else if, for division, it will divide
+    else if (operator === "/") {
+        return [operand1 / operand2, "division"];
     } else {
         //if we don't recognise the operator + error
         alert(`Unimplemented Operator: ${operator}`);
@@ -192,5 +200,12 @@ function displayMultiplyQuestion(operand1, operand2) {
     document.getElementById("operator").textContent = "x";
 }
 
-// division
-// function displayDivisionQuestion(){}
+function displayDivisionQuestion(operand1, operand2) {
+    // below ensures that operand1 is larger than operand2,
+    // and that operand1 is evenly divisible by operand2
+    operand1 = operand1 * operand2;
+    document.getElementById("operand1").textContent = operand1;
+    document.getElementById("operand2").textContent = operand2;
+    // get the element with the ID of operator and going to set that to a divide sign.
+    document.getElementById("operator").textContent = "/";
+}
